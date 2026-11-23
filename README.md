@@ -1,6 +1,6 @@
 # Gabriel Violante — portfólio
 
-Portfólio em Astro, com inglês em `/` e português em `/pt/`. Seções: **Home → About → Projects → Skills → Contact**. Saída estática, CSS próprio e GSAP/ScrollTrigger para movimento.
+Portfólio em Astro, com inglês em `/` e português em `/pt/`. Seções: **Home → Projects → About → Skills → Contact**. Saída estática, CSS próprio e GSAP/ScrollTrigger para movimento.
 
 ## Desenvolvimento
 
@@ -25,7 +25,7 @@ src/
 ├── layouts/               Documento HTML e metadados compartilhados
 ├── components/
 │   ├── pages/             Composição de Home, catálogo e erro; não cria rotas
-│   ├── sections/          Home, About, Projects, Skills e Contact
+│   ├── sections/          Home, Projects, About, Skills e Contact
 │   ├── navigation/        Header, bandeiras de idioma e atalhos
 │   ├── cards/             Cards de projetos/artigos e suas imagens
 │   └── ui/                Links, ícones, títulos de seção e redes sociais

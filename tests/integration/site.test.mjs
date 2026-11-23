@@ -50,7 +50,7 @@ test('projetos destacam contribuições sem ampliar o escopo das pesquisas', asy
   await assert.rejects(stat(path.join(outputRoot, 'projetos/deteccao-de-abelhas/index.html')), { code: 'ENOENT' });
   assert.match(home, /embeddings pré-computados/);
   assert.match(home, /explorar acessibilidade visual/);
-  const projectsSection = home.split('<section id="projects"')[1].split('<section id="skills"')[0];
+  const projectsSection = home.split('<section id="projects"')[1].split('</section>')[0];
   assert.doesNotMatch(projectsSection, /VALE/);
 
 });
@@ -65,12 +65,14 @@ test('servidor restringe navegação à pasta pública', () => {
 });
 
 test('idiomas têm a mesma ordem de seções, alternância recíproca e CTAs utilizáveis', async () => {
-  const ids = ['home', 'about', 'projects', 'skills', 'contact'];
+  const ids = ['home', 'projects', 'about', 'skills', 'contact'];
   for (const [lang, route, alternate] of [['en', 'index.html', '/pt/'], ['pt', 'pt/index.html', '/']]) {
     const html = await readFile(path.join(outputRoot, route), 'utf8');
     assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]), ids);
     const nav = html.match(/<nav id="site-nav"[^>]*>(.*?)<\/nav>/s)[1];
     assert.deepEqual([...nav.matchAll(/href="[^#"]+#([^"]+)"/g)].map(match => match[1]), ids);
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>(.*?)<\/a>/g)].map(match => match[1]),
+      lang === 'en' ? ['Home', 'Projects', 'About', 'Skills', 'Contact'] : ['Início', 'Projetos', 'Sobre', 'Habilidades', 'Contato']);
     assert.match(html, new RegExp(`class="language-option" href="${alternate}"`));
     assert.match(html, /class="button button-dark" href="mailto:gabriel\.violant@gmail\.com"/);
     assert.ok(html.includes(documentLinks.resume[lang]));
@@ -85,6 +87,9 @@ test('idiomas têm a mesma ordem de seções, alternância recíproca e CTAs uti
 test('páginas traduzidas e metadados preservam o destino equivalente', async () => {
   for (const [route, alternate] of [['projects/index.html', '/projetos/'], ['projetos/index.html', '/projects/']]) {
     const catalog = await readFile(path.join(outputRoot, route), 'utf8');
+    const title = route.startsWith('projects/') ? 'Projects' : 'Projetos';
+    assert.ok(catalog.includes(`<title>${title} — Gabriel Violante</title>`));
+    assert.ok(catalog.includes(`<h1>${title}</h1>`));
     assert.ok(catalog.includes(`class="language-option" href="${alternate}"`));
     assert.doesNotMatch(catalog, /Read case study|Conhecer o projeto/);
   }

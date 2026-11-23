@@ -139,19 +139,6 @@ try {
       await page.mouse.move(0, 0);
     }
 
-    await scrollTo(page, '.about-intro');
-    await page.waitForFunction(() => {
-      const progress = parseFloat(getComputedStyle(document.querySelector('.about-intro')).getPropertyValue('--underline-size'));
-      return progress > 0 && progress < 100;
-    });
-    check(true, 'Sublinhados se desenham ao chegar à apresentação');
-    await page.waitForFunction(() => document.querySelector('.about-intro').style.getPropertyValue('--underline-size') === '100%');
-    check(await readable(page, '.about-intro'), 'Apresentação permanece legível com sublinhados completos');
-    await page.screenshot({ path: path.join(screenshots, `${width}-${theme}-about.png`) });
-    await scrollTo(page, '.education-average [data-underline]');
-    await page.waitForFunction(() => document.querySelector('.education-average [data-underline]').style.getPropertyValue('--underline-size') === '100%');
-    check(await readable(page, '.education-average'), 'Médias acadêmicas legíveis após desenhar o destaque');
-
     // Percorrer a borda da tela com a roda detecta flashes que um salto de scroll omite.
     await page.locator('.project-card').first().evaluate(el => {
       scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight - 60, behavior: 'instant' });
@@ -193,6 +180,19 @@ try {
     await page.screenshot({ path: path.join(screenshots, `${width}-${theme}-repositories.png`) });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.waitForFunction(() => document.documentElement.dataset.motion === 'active');
+
+    await scrollTo(page, '.about-intro');
+    await page.waitForFunction(() => {
+      const progress = parseFloat(getComputedStyle(document.querySelector('.about-intro')).getPropertyValue('--underline-size'));
+      return progress > 0 && progress < 100;
+    });
+    check(true, 'Sublinhados se desenham ao chegar à apresentação');
+    await page.waitForFunction(() => document.querySelector('.about-intro').style.getPropertyValue('--underline-size') === '100%');
+    check(await readable(page, '.about-intro'), 'Apresentação permanece legível com sublinhados completos');
+    await page.screenshot({ path: path.join(screenshots, `${width}-${theme}-about.png`) });
+    await scrollTo(page, '.education-average [data-underline]');
+    await page.waitForFunction(() => document.querySelector('.education-average [data-underline]').style.getPropertyValue('--underline-size') === '100%');
+    check(await readable(page, '.education-average'), 'Médias acadêmicas legíveis após desenhar o destaque');
 
     await scrollTo(page, '.skill-card');
     await page.waitForFunction(() => Number(document.querySelector('.skill-card').style.opacity) > 0);
@@ -280,7 +280,7 @@ try {
     check(await readable(plain, '[data-reveal], .hero-copy > *'), 'Conteúdo visível sem JS');
     check(await plain.locator('.text-highlight').evaluateAll(elements => elements.every(el => getComputedStyle(el).backgroundSize === '100% 2px')), 'Todos os sublinhados visíveis sem JavaScript');
     check(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Sem overflow sem JavaScript');
-    await plain.locator('#site-nav a').nth(2).click();
+    await plain.locator('#site-nav a[href$="#projects"]').click();
     check(new URL(plain.url()).hash === '#projects', 'Navegação por seção funciona sem JS');
     await plain.locator('.language-switch').click();
     await plain.locator('.language-option[href]').click();

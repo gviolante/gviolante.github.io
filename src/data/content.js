@@ -3,7 +3,7 @@ export const languages = ['en', 'pt'];
 export const homeUrl = (lang) => lang === 'pt' ? '/pt/' : '/';
 export const copy = {
   en: {
-    locale: 'en', ogLocale: 'en_US', nav: ['Home', 'About', 'Projects', 'Skills', 'Contact'],
+    locale: 'en', ogLocale: 'en_US', nav: ['Home', 'Projects', 'About', 'Skills', 'Contact'],
     skip: 'Skip to content', navigation: 'Main navigation', theme: 'Color theme', themes: ['System', 'Light', 'Dark'], language: 'Language', languageName: 'English', languageCode: 'EN', top: 'Back to top',
     title: 'Gabriel Violante — Software & Machine Learning',
     description: 'Computer Science student at UFMG and machine learning researcher at VeRLab. Applied AI, software and published research.',
@@ -46,7 +46,7 @@ export const copy = {
     back: 'Back to portfolio', notFound: 'Page not found', notFoundText: 'This address is unavailable.',
   },
   pt: {
-    locale: 'pt-BR', ogLocale: 'pt_BR', nav: ['Início', 'Sobre', 'Projetos', 'Habilidades', 'Contato'],
+    locale: 'pt-BR', ogLocale: 'pt_BR', nav: ['Início', 'Projetos', 'Sobre', 'Habilidades', 'Contato'],
     skip: 'Pular para o conteúdo', navigation: 'Navegação principal', theme: 'Tema de cores', themes: ['Sistema', 'Claro', 'Escuro'], language: 'Idioma', languageName: 'Português', languageCode: 'PT-BR', top: 'Voltar ao topo',
     title: 'Gabriel Violante — Software e Machine Learning',
     description: 'Estudante de Ciência da Computação na UFMG e pesquisador de aprendizado de máquina no VeRLab. IA aplicada, software e pesquisas publicadas.',
