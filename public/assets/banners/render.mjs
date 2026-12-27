@@ -1,6 +1,7 @@
-// Edit the self-contained HTML files, then run: node public/assets/banners/render.mjs
+// Edit the self-contained .html.template files, then run: node public/assets/banners/render.mjs
 // Fonts, wordmark and portrait are embedded, independent of unpublished site changes.
 import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 const out = new URL('./', import.meta.url);
 const specs = [
@@ -14,7 +15,7 @@ const browser = await chromium.launch({
 try {
   for (const spec of specs) {
     const page = await browser.newPage({viewport: {width: spec.width, height: spec.height}, deviceScaleFactor: 1});
-    await page.goto(new URL(`${spec.name}.html`, out).href);
+    await page.setContent(await readFile(new URL(`${spec.name}.html.template`, out), 'utf8'));
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map(image => image.decode()));
