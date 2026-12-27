@@ -16,6 +16,10 @@
     "test:browser": "npm run build && node scripts/browser-check.mjs"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "@fontsource/plus-jakarta-sans": "^6.0.0",
+    "@fontsource/silkscreen": "^6.0.0",
     "astro": "7.4.11",
     "gsap": "3.15.1"
   },

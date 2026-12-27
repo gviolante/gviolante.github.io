@@ -16,7 +16,7 @@ if (menuToggle && navigation) {
   });
   matchMedia('(min-width: 961px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
   document.addEventListener('click', event => {
-    if (!event.target.closest('.site-header') || event.target.closest('.theme-control, .language-control')) setMenu(false);
+    if (!event.target.closest('.site-header') || event.target.closest('.language-control, .theme-toggle')) setMenu(false);
   });
   document.addEventListener('focusin', event => {
     if (!event.target.closest('.site-header')) setMenu(false);
@@ -60,9 +60,17 @@ if ('IntersectionObserver' in window) {
 const copyButton = document.querySelector('.copy-email');
 if (copyButton && navigator.clipboard?.writeText) {
   copyButton.hidden = false;
+  let copiedTimer = 0;
   copyButton.addEventListener('click', async () => {
     const feedback = document.querySelector('.copy-feedback');
-    try { await navigator.clipboard.writeText(copyButton.dataset.email); feedback.textContent = copyButton.dataset.success; }
-    catch { feedback.textContent = copyButton.dataset.error; }
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.email);
+      feedback.textContent = copyButton.dataset.success;
+      copyButton.classList.add('is-copied');
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => copyButton.classList.remove('is-copied'), 1800);
+    } catch {
+      feedback.textContent = copyButton.dataset.error;
+    }
   });
 }

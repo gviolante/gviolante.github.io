@@ -8,7 +8,6 @@ const { lang } = Astro.props;
 const t = copy[lang];
 ---
 <section id="projects" class="section container">
-  <div class="section-atmosphere" aria-hidden="true"><span></span></div>
   <SectionHeading title={t.projectsTitle} intro={t.projectsIntro} />
   <ProjectCollection lang={lang} />
   <ExternalLink class="section-more text-link" href={`${profile.github}?tab=repositories`}>{t.allProjects} <span aria-hidden="true">↗</span></ExternalLink>

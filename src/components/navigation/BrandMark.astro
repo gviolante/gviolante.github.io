@@ -1,0 +1,18 @@
+---
+import { BRAND_MARK_PIXELS as pixels, BRAND_MARK_VIEWBOX } from '../../data/brand-mark.js';
+/**
+ * Monograma GV. em pixel-art (grade 13×7 dentro de viewBox 15×9).
+ * Duas animações independentes via CSS:
+ *  1) brilho diagonal periódico (movimento constante sutil);
+ *  2) onda pixelada + troca de tons + faíscas no hover/foco.
+ */
+---
+<span class="brand-badge">
+  <svg class="brand-gv" width="45" height="27" viewBox={BRAND_MARK_VIEWBOX} shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    {pixels.map(({ x, y, g }) => (
+      <rect class={`gv-px gv-${g}`} x={x} y={y} width="1" height="1" style={`--col:${x - 1};--wave:${x + y - 2}`} />
+    ))}
+    <rect class="gv-spark gv-spark-a" x="13" y="2" width="1" height="1" />
+    <rect class="gv-spark gv-spark-b" x="14" y="1" width="1" height="1" />
+  </svg>
+</span>

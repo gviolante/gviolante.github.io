@@ -23,36 +23,41 @@ const load = async (path, width) => {
   await delay();
   return frame.contentDocument;
 };
-const initialPreference = localStorage.getItem('portfolio-theme');
 try {
   const routes = ['/', '/pt/', '/projects/', '/projetos/', '/404.html', '/pt/404/'];
-  for (const theme of ['light', 'dark']) {
-    localStorage.setItem('portfolio-theme', theme);
-    for (const width of [320, 390, 768, 1440]) {
-      for (const route of routes) {
-        const doc = await load(route, width);
-        assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1, `Sem overflow: ${theme} ${route} em ${width}px${doc.documentElement.scrollWidth > doc.documentElement.clientWidth + 1 ? JSON.stringify([...doc.querySelectorAll("main *")].filter(el => el.getBoundingClientRect().right > width + 1).map(el => ({tag:el.tagName,cls:el.className,right:el.getBoundingClientRect().right})).slice(0,8)) : ""}`);
-        assert(doc.documentElement.dataset.theme === theme, `Tema ${theme}: ${route}`);
-        const shortcuts = [...doc.querySelectorAll('.quick-links a')];
-        assert(shortcuts.length === 4 && shortcuts.every(link => {
-          const rect = link.getBoundingClientRect();
-          return link.getAttribute('aria-label') && rect.left >= 0 && rect.right <= width && rect.top >= 0 && rect.bottom <= frame.contentWindow.innerHeight;
-        }), `Quatro atalhos acessíveis dentro da tela: ${theme} ${route} em ${width}px`);
-        const education = [...doc.querySelectorAll('.education-card')];
-        if (education.length) assert(education.length === 2 && education[1].getBoundingClientRect().top >= education[0].getBoundingClientRect().bottom, `Dois cards educacionais empilhados: ${route}`);
-        const publications = [...doc.querySelectorAll('.publication-grid .project-card')];
-        if (publications.length) {
-          assert(publications.length === 3 && doc.querySelectorAll('.repository-grid .project-card').length === 5, `Três publicações e cinco repositórios: ${route}`);
-          const boxes = publications.map(card => card.getBoundingClientRect());
-          assert(doc.querySelector('.repository-grid').getBoundingClientRect().top > Math.max(...boxes.map(box => box.bottom)), `Repositórios abaixo das publicações: ${route}`);
-          if (width === 1440) assert(boxes.every(box => Math.abs(box.top - boxes[0].top) < 1 && Math.abs(box.width - boxes[0].width) < 1), `Três publicações com destaque equivalente: ${route}`);
-        }
-        assert(doc.querySelectorAll('h1').length === 1, `Título principal: ${route} em ${width}px`);
-        assert(Boolean(doc.querySelector('main h1')?.textContent.trim()) && Boolean(doc.querySelector('main p')?.textContent.trim()), `Conteúdo renderizado: ${route} em ${width}px`);
+  const currentHour = new Date().getHours();
+  const isDaytime = currentHour >= 6 && currentHour < 18;
+  const expectedTheme = isDaytime ? 'light' : 'dark';
+  const expectedBg = isDaytime ? 'rgb(244, 239, 230)' : 'rgb(20, 25, 20)';
+  for (const width of [320, 390, 768, 1440]) {
+    for (const route of routes) {
+      const doc = await load(route, width);
+      assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1, `Sem overflow: ${route} em ${width}px${doc.documentElement.scrollWidth > doc.documentElement.clientWidth + 1 ? JSON.stringify([...doc.querySelectorAll("main *, header *")].filter(el => el.getBoundingClientRect().right > width + 1).map(el => ({tag:el.tagName,cls:el.className,right:el.getBoundingClientRect().right})).slice(0,8)) : ""}`);
+      assert(doc.documentElement.dataset.theme === expectedTheme && frame.contentWindow.getComputedStyle(doc.body).backgroundColor === expectedBg, `Tema automático por turno (${expectedTheme}) na primeira abertura: ${route} em ${width}px`);
+      assert(!doc.querySelector('.quick-links'), `Sem barra lateral esquerda: ${route} em ${width}px`);
+      const themeToggle = doc.querySelector('.theme-toggle');
+      assert(Boolean(themeToggle) && !themeToggle.hidden && themeToggle.getAttribute('aria-pressed') === String(!isDaytime), `Alternador de tema disponível: ${route} em ${width}px`);
+      const headerInner = doc.querySelector('.header-inner');
+      assert(Boolean(headerInner), `Navbar presente: ${route} em ${width}px`);
+      if (width === 1440) {
+        const rect = headerInner.getBoundingClientRect();
+        assert(Math.abs((rect.left + rect.right) / 2 - width / 2) <= 2, `Navbar centralizada no desktop: ${route}`);
       }
+      const brandGv = doc.querySelector('.brand svg.brand-gv');
+      assert(Boolean(brandGv) && brandGv.querySelectorAll('.gv-g').length > 0 && brandGv.querySelectorAll('.gv-v').length > 0 && brandGv.querySelectorAll('.gv-dot').length === 1, `Monograma GV pixelado na marca: ${route} em ${width}px`);
+      const education = [...doc.querySelectorAll('.education-card')];
+      if (education.length) assert(education.length === 2 && education[1].getBoundingClientRect().top >= education[0].getBoundingClientRect().bottom, `Dois cards educacionais empilhados: ${route}`);
+      const publications = [...doc.querySelectorAll('.publication-grid .project-card')];
+      if (publications.length) {
+        assert(publications.length === 3 && doc.querySelectorAll('.repository-grid .project-card').length === 5, `Três publicações e cinco repositórios: ${route}`);
+        const boxes = publications.map(card => card.getBoundingClientRect());
+        assert(doc.querySelector('.repository-grid').getBoundingClientRect().top > Math.max(...boxes.map(box => box.bottom)), `Repositórios abaixo das publicações: ${route}`);
+        if (width === 1440) assert(boxes.every(box => Math.abs(box.top - boxes[0].top) < 1 && Math.abs(box.width - boxes[0].width) < 1), `Três publicações com destaque equivalente: ${route}`);
+      }
+      assert(doc.querySelectorAll('h1').length === 1, `Título principal: ${route} em ${width}px`);
+      assert(Boolean(doc.querySelector('main h1')?.textContent.trim()) && Boolean(doc.querySelector('main p')?.textContent.trim()), `Conteúdo renderizado: ${route} em ${width}px`);
     }
   }
-  localStorage.removeItem('portfolio-theme');
   let doc = await load('/', 390);
   const menu = doc.querySelector('.menu-toggle');
   const nav = doc.querySelector('#site-nav');
@@ -71,7 +76,6 @@ try {
   doc = await load('/pt/#papers', 390);
   assert(doc.documentElement.lang === 'pt-BR', 'Português declara idioma correto');
   assert(doc.querySelector('[data-language="en"]').getAttribute('href').endsWith('/#papers'), 'Retorno ao inglês preserva seção');
-  assert(doc.querySelector('[data-theme-option="system"]').textContent.includes('Sistema'), 'Controle de tema traduzido');
   for (const route of ['/', '/pt/']) {
     doc = await load(route, 390);
     const resume = doc.querySelector('.hero-actions a[href^="https://drive.google.com/"]');
@@ -92,24 +96,6 @@ try {
       probe.src = img.src;
     })));
   }
-  const chooseTheme = (value) => {
-    doc.querySelector(`[data-theme-option="${value}"]`).click();
-  };
-  chooseTheme('dark');
-  assert(doc.documentElement.dataset.theme === 'dark', 'Seletor aplica tema escuro');
-  assert(localStorage.getItem('portfolio-theme') === 'dark', 'Escolha escura é salva');
-  doc = await load('/projetos/', 390);
-  assert(doc.documentElement.dataset.theme === 'dark' && doc.querySelector('[data-theme-option="dark"]').getAttribute('aria-pressed') === 'true', 'Tema persiste entre páginas');
-  doc = await load('/projetos/', 390);
-  assert(doc.documentElement.dataset.theme === 'dark', 'Tema persiste após recarregar');
-  assert(frame.contentWindow.getComputedStyle(doc.body).backgroundColor === 'rgb(14, 11, 24)', 'CSS aplica fundo escuro');
-  chooseTheme('light');
-  assert(doc.documentElement.dataset.theme === 'light', 'Seletor retorna ao tema claro');
-  for (let i = 0; i < 20 && frame.contentWindow.getComputedStyle(doc.body).backgroundColor !== 'rgb(246, 244, 251)'; i++) await delay();
-  assert(frame.contentWindow.getComputedStyle(doc.body).backgroundColor === 'rgb(246, 244, 251)', 'CSS restaura paleta clara');
-  chooseTheme('system');
-  assert(localStorage.getItem('portfolio-theme') === null, 'Sistema remove preferência explícita');
-  assert(doc.documentElement.dataset.theme === (frame.contentWindow.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), 'Modo sistema acompanha preferência do navegador');
 
   for (const url of ['/projetos/deteccao-de-abelhas/', '/projects/tinyflow-edgenids/', '/projetos/enem-runner/', '/assets/documents/resume-en.pdf', '/assets/papers/tinyflow-edgenids.pdf', '/assets/images/field-intelligence.svg', '/personalContext/HistoricoEscolar.pdf', '/ideas.md', '/CONTEXTO_PROJETO.md']) {
     assert((await fetch(url)).status === 404, `Recurso privado ou removido inacessível por HTTP: ${url}`);
@@ -119,9 +105,6 @@ try {
 } catch (error) {
   document.body.dataset.state = 'failed';
   document.querySelector('#results').textContent = JSON.stringify({ status: 'failed', error: error.message, completed: results }, null, 2);
-} finally {
-  if (initialPreference === null) localStorage.removeItem('portfolio-theme');
-  else localStorage.setItem('portfolio-theme', initialPreference);
 }
 </script>
 </body>

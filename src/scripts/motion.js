@@ -1,5 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initPixelField } from './pixel-field.js';
+import { initHeroName } from './hero-name.js';
+import { initMicroInteractions } from './micro-interactions.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,18 +14,30 @@ export function initMotion() {
   const conditions = {
     enabled: '(prefers-reduced-motion: no-preference)',
     reduced: '(prefers-reduced-motion: reduce)',
-    desktop: '(min-width: 961px) and (hover: hover) and (pointer: fine)',
+    desktop: '(min-width: 961px) and (any-hover: hover) and (any-pointer: fine)',
+    finePointer: '(any-hover: hover) and (any-pointer: fine)',
   };
   const setup = context => {
     if (!context.conditions.enabled) {
       root.dataset.motion = 'reduced';
+      const canvas = document.querySelector('.pixel-ambient-canvas');
+      if (canvas) canvas.dataset.state = 'reduced';
+      const heroStage = document.querySelector('.hero-name-stage');
+      if (heroStage) {
+        heroStage.classList.remove('is-pixel-ready');
+        heroStage.dataset.pixelState = 'reduced';
+      }
       return () => { delete root.dataset.motion; };
     }
     const desktop = context.conditions.desktop;
+    const finePointer = context.conditions.finePointer;
     root.dataset.motion = 'active';
     const pending = new Map();
     const header = document.querySelector('.site-header');
     const progress = document.querySelector('.reading-progress');
+    const stopPixelField = initPixelField({ finePointer });
+    const stopHeroName = initHeroName({ finePointer });
+    const stopMicroInteractions = initMicroInteractions();
 
     // Preparar a entrada fora da tela evita ocultar um elemento que já apareceu.
     document.querySelectorAll('[data-reveal]').forEach(element => {
@@ -61,12 +76,6 @@ export function initMotion() {
         scrollTrigger: { trigger: line.closest('.section-heading'), start: 'top 90%', end: 'top 40%', scrub: 0.6 },
       });
     });
-    document.querySelectorAll('.section-atmosphere span').forEach(atmosphere => {
-      gsap.fromTo(atmosphere, { yPercent: desktop ? 20 : 8 }, {
-        yPercent: desktop ? -20 : -8, ease: 'none',
-        scrollTrigger: { trigger: atmosphere.closest('section'), start: 'top bottom', end: 'bottom top', scrub: 0.8 },
-      });
-    });
 
     // Ao tabular, terminar entradas antes de mostrar o foco; nunca ocultá-lo.
     const showFocus = event => {
@@ -83,6 +92,9 @@ export function initMotion() {
     window.addEventListener('beforeprint', finishForPrint);
 
     return () => {
+      stopPixelField();
+      stopHeroName();
+      stopMicroInteractions();
       document.removeEventListener('focusin', showFocus);
       window.removeEventListener('load', refresh);
       window.removeEventListener('beforeprint', finishForPrint);

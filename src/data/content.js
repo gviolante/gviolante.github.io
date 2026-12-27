@@ -4,9 +4,11 @@ export const homeUrl = (lang) => lang === 'pt' ? '/pt/' : '/';
 export const copy = {
   en: {
     locale: 'en', ogLocale: 'en_US', nav: ['Home', 'Projects', 'About', 'Skills', 'Contact'],
-    skip: 'Skip to content', navigation: 'Main navigation', theme: 'Color theme', themes: ['System', 'Light', 'Dark'], language: 'Language', languageName: 'English', languageCode: 'EN', top: 'Back to top',
+    skip: 'Skip to content', navigation: 'Main navigation', themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme', language: 'Language', languageName: 'English', languageCode: 'EN', top: 'Back to top',
     title: 'Gabriel Violante — Software & Machine Learning',
     description: 'Computer Science student at UFMG and machine learning researcher at VeRLab. Applied AI, software and published research.',
+    projectsDescription: 'Published research papers and software projects in machine learning, applied AI, web development and game design.',
+    socialImageAlt: 'Gabriel Violante — Computer Science student & Machine Learning researcher',
     eyebrow: 'Computer Science student & ML researcher',
     hero: 'Hi! I enjoy solving high-impact problems connected to the real world. Lately, I’ve been exploring machine learning and using AI to bring ambitious ideas to life.',
     email: 'E-mail', phone: 'Mobile', resume: 'View résumé', location: 'Belo Horizonte, Brazil', portrait: 'Pixel-art portrait of Gabriel Violante, smiling and wearing glasses.',
@@ -18,7 +20,7 @@ export const copy = {
       'I enjoy working with people, planning projects and organizing teams. From building games at COLTEC to research and hackathons at UFMG, learning together has been a constant in my work.',
       'I believe knowledge changes how we see and act in the world. Alongside experimenting with new technologies, I study history, philosophy and mathematics out of curiosity.',
     ],
-    educationTitle: 'Education', overallAverage: 'Overall average', shortcuts: 'Quick links',
+    educationTitle: 'Education', overallAverage: 'Overall average',
     education: [
       { period: '2024 — present', institution: 'UFMG · DCC', degree: 'B.Sc. in Computer Science',
         logo: 'ufmg.png', logoWidth: 860, logoHeight: 335,
@@ -47,9 +49,11 @@ export const copy = {
   },
   pt: {
     locale: 'pt-BR', ogLocale: 'pt_BR', nav: ['Início', 'Projetos', 'Sobre', 'Habilidades', 'Contato'],
-    skip: 'Pular para o conteúdo', navigation: 'Navegação principal', theme: 'Tema de cores', themes: ['Sistema', 'Claro', 'Escuro'], language: 'Idioma', languageName: 'Português', languageCode: 'PT-BR', top: 'Voltar ao topo',
+    skip: 'Pular para o conteúdo', navigation: 'Navegação principal', themeDark: 'Ativar tema escuro', themeLight: 'Ativar tema claro', language: 'Idioma', languageName: 'Português', languageCode: 'PT-BR', top: 'Voltar ao topo',
     title: 'Gabriel Violante — Software e Machine Learning',
     description: 'Estudante de Ciência da Computação na UFMG e pesquisador de aprendizado de máquina no VeRLab. IA aplicada, software e pesquisas publicadas.',
+    projectsDescription: 'Pesquisas publicadas e projetos de software em aprendizado de máquina, IA aplicada, desenvolvimento web e jogos.',
+    socialImageAlt: 'Gabriel Violante — Estudante de Ciência da Computação e pesquisador de Machine Learning',
     eyebrow: 'Estudante de Ciência da Computação & Pesquisador de ML',
     hero: 'Olá! Gosto de resolver problemas de alto impacto conectados ao mundo real. Ultimamente, tenho me divertido estudando aprendizado de máquina e usando IA para dar vida a ideias ambiciosas.',
     email: 'E-mail', phone: 'Celular', resume: 'Ver currículo', location: 'Belo Horizonte, Brasil', portrait: 'Retrato em pixel-art de Gabriel Violante, sorrindo e usando óculos.',
@@ -61,7 +65,7 @@ export const copy = {
       'Gosto de trabalhar com pessoas, planejar projetos e organizar equipes. Dos jogos no COLTEC à pesquisa e aos hackathons na UFMG, aprender em conjunto faz parte da minha trajetória.',
       'Acredito que o conhecimento transforma nossa forma de enxergar e agir no mundo. Além de experimentar novas tecnologias, estudo história, filosofia e matemática por curiosidade.',
     ],
-    educationTitle: 'Formação acadêmica', overallAverage: 'Média geral', shortcuts: 'Atalhos',
+    educationTitle: 'Formação acadêmica', overallAverage: 'Média geral',
     education: [
       { period: '2024 — em andamento', institution: 'UFMG · DCC', degree: 'Bacharelado em Ciência da Computação',
         logo: 'ufmg.png', logoWidth: 860, logoHeight: 335,

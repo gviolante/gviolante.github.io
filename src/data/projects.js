@@ -46,30 +46,30 @@ export const projects = [
   },
 ];
 
-// Títulos oficiais preservados no idioma da publicação; resumos e interface traduzidos.
+// Títulos oficiais preservados em `title` e em `pt.title`; na versão em inglês, artigos em português usam título em inglês (oficial na SBC OpenLib quando disponível).
 export const papers = [
   {
     slug: 'network-flow-embeddings', venue: 'IEEE ISCC', year: '2026', logo: 'conferences/iscc-2026.png',
     title: 'Time Series Embeddings of Network Flows for Semi-Supervised Anomaly Detection',
     authors: ['Fernando Nakayama', 'Felipe Melo', 'Gabriel Violante', 'Michele Nogueira'],
     href: 'https://ieeexplore.ieee.org/document/11739938', doi: '10.1109/ISCC70364.2026.11739938', publicationLanguage: 'en',
-    en: { role: 'Third author', venue: 'IEEE Symposium on Computers and Communications', summary: 'Research on time-series embeddings for network anomaly detection. I contributed an autoencoder to evaluate this representation of network traffic.' },
-    pt: { role: 'Terceiro autor', venue: 'IEEE Symposium on Computers and Communications', summary: 'Pesquisa sobre embeddings de séries temporais para detectar anomalias em redes. Contribuí com um autoencoder para avaliar essa representação do tráfego.' },
+    en: { title: 'Time Series Embeddings of Network Flows for Semi-Supervised Anomaly Detection', titleLanguage: 'en', role: 'Third author', venue: 'IEEE Symposium on Computers and Communications', summary: 'Research on time-series embeddings for network anomaly detection. I contributed an autoencoder to evaluate this representation of network traffic.' },
+    pt: { title: 'Time Series Embeddings of Network Flows for Semi-Supervised Anomaly Detection', titleLanguage: 'en', role: 'Terceiro autor', venue: 'IEEE Symposium on Computers and Communications', summary: 'Pesquisa sobre embeddings de séries temporais para detectar anomalias em redes. Contribuí com um autoencoder para avaliar essa representação do tráfego.' },
   },
   {
     slug: 'tinyflow-edgenids', venue: 'SBRC', year: '2026', logo: 'conferences/sbrc-2026.png',
     title: 'Detecção de Ataques na Borda da Rede com Embeddings de Séries Temporais',
     authors: ['Gabriel Violante', 'Felipe Melo', 'Fernando Nakayama', 'Michele Nogueira'],
     href: 'https://sol.sbc.org.br/index.php/sbrc/article/view/42316', doi: '10.5753/sbrc.2026.19392', publicationLanguage: 'pt-BR',
-    en: { role: 'First author', venue: 'Brazilian Symposium on Computer Networks and Distributed Systems', summary: 'I led the experiments and writing of this study on lightweight models for network intrusion detection, with inference evaluated on an Arduino Nano using precomputed embeddings.' },
-    pt: { role: 'Primeiro autor', venue: 'Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos', summary: 'Conduzi os experimentos e a escrita deste estudo de modelos leves para detecção de ataques em redes, com inferência avaliada em Arduino Nano usando embeddings pré-computados.' },
+    en: { title: 'Edge Network Attack Detection with Time-Series Embeddings', titleLanguage: 'en', role: 'First author', venue: 'Brazilian Symposium on Computer Networks and Distributed Systems', summary: 'I led the experiments and writing of this study on lightweight models for network intrusion detection, with inference evaluated on an Arduino Nano using precomputed embeddings.' },
+    pt: { title: 'Detecção de Ataques na Borda da Rede com Embeddings de Séries Temporais', titleLanguage: 'pt-BR', role: 'Primeiro autor', venue: 'Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos', summary: 'Conduzi os experimentos e a escrita deste estudo de modelos leves para detecção de ataques em redes, com inferência avaliada em Arduino Nano usando embeddings pré-computados.' },
   },
   {
     slug: 'enem-runner', venue: 'SBGames', year: '2022', logo: 'conferences/sbgames-2022.png',
     title: 'Enem Runner: um jogo de corrida infinita acessível a deficientes visuais',
     authors: ['Éric Parreiras', 'Gabriel Begnami', 'Gabriel Violante', 'Arthur Cordeiro', 'Virginia F. Mota'],
     href: 'https://sol.sbc.org.br/index.php/sbgames_estendido/article/view/23798', doi: '10.5753/sbgames_estendido.2022.227237', publicationLanguage: 'pt-BR',
-    en: { role: 'Third author', venue: 'Brazilian Symposium on Computer Games and Digital Entertainment · Extended Proceedings', summary: 'Coauthored at age 17, this paper presents our team’s work on audio cues and interface design to explore visual accessibility in a mobile game.' },
-    pt: { role: 'Terceiro autor', venue: 'Simpósio Brasileiro de Jogos e Entretenimento Digital · Anais Estendidos', summary: 'Artigo que publiquei em coautoria aos 17 anos, apresentando o trabalho da nossa equipe com orientação sonora e interfaces para explorar acessibilidade visual em um jogo para celular.' },
+    en: { title: 'Enem Runner: An Endless Runner Game Accessible to Visually Impaired People', titleLanguage: 'en', role: 'Third author', venue: 'Brazilian Symposium on Computer Games and Digital Entertainment · Extended Proceedings', summary: 'Coauthored at age 17, this paper presents our team’s work on audio cues and interface design to explore visual accessibility in a mobile game.' },
+    pt: { title: 'Enem Runner: um jogo de corrida infinita acessível a deficientes visuais', titleLanguage: 'pt-BR', role: 'Terceiro autor', venue: 'Simpósio Brasileiro de Jogos e Entretenimento Digital · Anais Estendidos', summary: 'Artigo que publiquei em coautoria aos 17 anos, apresentando o trabalho da nossa equipe com orientação sonora e interfaces para explorar acessibilidade visual em um jogo para celular.' },
   },
 ];
